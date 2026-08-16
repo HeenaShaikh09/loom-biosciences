@@ -1,0 +1,432 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #E8654F #F4F1EE;
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  background: #FFFFFF;
+  color: #20252B;
+  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+  position: relative;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: #E8654F;
+  color: #FFFFFF;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F1EE;
+}
+::-webkit-scrollbar-thumb {
+  background: #E8654F;
+  border-radius: 6px;
+  border: 2px solid #F4F1EE;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F5836A;
+}
+
+/* film-grain texture overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  background: #E8654F;
+  color: #FFFFFF;
+  padding: 10px 16px;
+  z-index: 999;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid #F5836A;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- intro curtain ---------- */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  pointer-events: none;
+}
+.intro-curtain span {
+  flex: 1;
+  background: #20252B;
+  transform: scaleY(1);
+  transform-origin: top;
+  border-right: 1px solid rgba(32, 37, 43, 0.06);
+}
+.intro-curtain span:last-child {
+  border-right: none;
+}
+
+/* ---------- custom cursor ---------- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #E8654F;
+  opacity: 0.85;
+  transition: opacity 0.2s var(--ease), background 0.2s var(--ease);
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(232, 101, 79, 0.5);
+  transition:
+    opacity 0.2s var(--ease),
+    width 0.25s var(--ease),
+    height 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+.cursor-ring.is-active {
+  width: 58px;
+  height: 58px;
+  border-color: #c97b5a;
+  background: rgba(201, 123, 90, 0.12);
+}
+body.cursor-ready .cursor-dot {
+  opacity: 0.85;
+}
+body.cursor-ready .cursor-ring {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  body.cursor-ready,
+  body.cursor-ready * {
+    cursor: none !important;
+  }
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* ---------- type ---------- */
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+h2 {
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.15;
+}
+h3 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C13119;
+  margin-bottom: 14px;
+  display: block;
+}
+.eyebrow--dark {
+  color: #F5836A;
+}
+
+/* ---------- reveal line (hero headline masked reveal) ---------- */
+.reveal-line-wrap {
+  display: block;
+  overflow: hidden;
+}
+.reveal-line {
+  display: inline-block;
+  transform: translateY(100%);
+  transition: transform 0.9s var(--ease);
+}
+.reveal-line.is-visible {
+  transform: translateY(0);
+}
+
+/* ---------- flip cards ---------- */
+.cap-card {
+  perspective: 1200px;
+  min-height: 300px;
+  border-radius: 18px;
+  overflow: visible;
+  box-shadow: 0 18px 40px -26px rgba(32, 37, 43, 0.35);
+}
+.cap-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border-radius: 18px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease);
+  text-align: left;
+  display: block;
+}
+.cap-card__inner[aria-pressed="true"] {
+  transform: rotateY(180deg);
+}
+.cap-card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  padding: 36px 30px;
+  display: flex;
+  flex-direction: column;
+}
+.cap-card__face--back {
+  transform: rotateY(180deg);
+  justify-content: center;
+}
+
+/* ---------- pipeline accordion ---------- */
+.pipeline__panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--ease);
+}
+.pipeline__step.is-open .pipeline__panel {
+  max-height: 260px;
+}
+.pipeline__toggle::before,
+.pipeline__toggle::after {
+  content: "";
+  position: absolute;
+  background: #6E6A63;
+  transition:
+    transform 0.3s var(--ease),
+    background 0.3s var(--ease);
+}
+.pipeline__toggle::before {
+  top: 8px;
+  left: 2px;
+  right: 2px;
+  height: 1px;
+}
+.pipeline__toggle::after {
+  left: 8px;
+  top: 2px;
+  bottom: 2px;
+  width: 1px;
+}
+.pipeline__step.is-open .pipeline__toggle::after {
+  transform: rotate(90deg);
+  opacity: 0;
+}
+.pipeline__step.is-open .pipeline__toggle::before {
+  background: #E8654F;
+}
+
+/* ---------- premium light gradient-mesh background (accent sections) ---------- */
+.bg-ocean-glow {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+  isolation: isolate;
+}
+.bg-ocean-glow::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1400px 900px at 15% -20%, rgba(32, 37, 43, 0.1) 0%, rgba(32, 37, 43, 0.03) 32%, rgba(255, 255, 255, 0) 65%),
+    radial-gradient(1200px 800px at 95% 0%, rgba(201, 123, 90, 0.13) 0%, rgba(201, 123, 90, 0.04) 34%, rgba(255, 255, 255, 0) 62%),
+    radial-gradient(1400px 900px at 50% 120%, rgba(203,70,48, 0.08) 0%, rgba(203,70,48, 0.02) 38%, rgba(255, 255, 255, 0) 66%),
+    /* the "wire" motif, at page scale: a faint warp/weft grid drawn in the
+       brand accents, so the whole site sits on the same woven pattern the
+       hero canvas draws up close, rather than a plain flat background */
+    repeating-linear-gradient(0deg, rgba(203,70,48, 0.16) 0px, rgba(203,70,48, 0.16) 1.5px, transparent 1.5px, transparent 64px),
+    repeating-linear-gradient(90deg, rgba(201, 123, 90, 0.16) 0px, rgba(201, 123, 90, 0.16) 1.5px, transparent 1.5px, transparent 64px),
+    linear-gradient(180deg, #ffffff 0%, #faf9f7 55%, #f4f1ee 100%);
+  animation: oceanDrift 26s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+@keyframes oceanDrift {
+  0%   { transform: translate3d(-1.5%, -1%, 0) scale(1.04); opacity: 0.92; }
+  50%  { transform: translate3d(1.5%, 1.5%, 0) scale(1.09); opacity: 1; }
+  100% { transform: translate3d(-1%, 1%, 0) scale(1.05); opacity: 0.95; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-ocean-glow::before {
+    animation: none;
+  }
+}
+
+/* a quieter variant of the same drifting glow, for sections that need to stay
+   visually calmer (behind card grids) while still feeling alive rather than flat */
+.bg-ocean-glow--soft::before {
+  opacity: 0.55;
+}
+
+/* soft blended handoff from a dark section into the paper section below it */
+.fade-to-paper {
+  position: relative;
+}
+
+/* ---------- persistent idle float (hero CTA row / stat row) ---------- */
+@keyframes idleFloatX {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-9px);
+  }
+}
+.idle-float {
+  animation: idleFloatX 4.6s ease-in-out infinite;
+  animation-delay: 2.3s;
+}
+.idle-float--slow {
+  animation-duration: 6.2s;
+  animation-delay: 2.6s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .idle-float,
+  .idle-float--slow {
+    animation: none;
+  }
+}
+
+.fade-to-paper::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 110px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.22) 65%, #FFFFFF 100%);
+}
+
+/* ---------- impact stat note expand ---------- */
+.impact-stat__note {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 0.4s var(--ease),
+    opacity 0.3s var(--ease),
+    margin 0.4s var(--ease);
+}
+.impact-stat[aria-expanded="true"] .impact-stat__note {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 2px;
+}
+
+/* ---------- scroll cue ---------- */
+@keyframes cue {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+.scroll-cue-dot {
+  animation: cue 2.2s ease-in-out infinite;
+}
+
+/* light-themed autofill so browser-filled inputs don't flash white against the tinted panel */
+.cta-input:-webkit-autofill,
+.cta-input:-webkit-autofill:hover,
+.cta-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 30px #2a2f35 inset !important;
+  -webkit-text-fill-color: #FAFAF8 !important;
+  caret-color: #FAFAF8;
+}
